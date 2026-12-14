@@ -16,7 +16,9 @@ export class JwtAuthGuard implements CanActivate {
     const token = header?.startsWith('Bearer ') ? header.slice(7) : undefined;
     if (!token) throw new UnauthorizedException();
     try {
-      request.user = await this.jwt.verifyAsync(token);
+      const payload = await this.jwt.verifyAsync(token);
+      if (payload.type === 'refresh') throw new UnauthorizedException();
+      request.user = payload;
     } catch {
       throw new UnauthorizedException();
     }
