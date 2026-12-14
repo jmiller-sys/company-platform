@@ -11,4 +11,3 @@ export class AppController {
     return { status: 'ok', database: 'connected', departments };
   }
 }
-

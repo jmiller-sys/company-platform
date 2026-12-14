@@ -74,7 +74,16 @@ async function main() {
     },
   });
 
-  console.log('Seed finished.');
+    const employeeRole = await prisma.role.findUniqueOrThrow({ where: { name: 'Employee' } });
+  await prisma.user.upsert({
+    where: { email: 'employee@company.local' },
+    update: {},
+    create: {
+      email: 'employee@company.local',
+      passwordHash: await bcrypt.hash('ChangeMe123!', 10),
+      roleId: employeeRole.id,
+    },
+  });console.log('Seed finished.');
 }
 
 main()
