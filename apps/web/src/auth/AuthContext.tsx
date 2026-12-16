@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
-const API = 'http://localhost:3000'
+const API = '/api'
 
 export type User = {
   id: number
