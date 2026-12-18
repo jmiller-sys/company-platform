@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthContext'
 const menu = [
   { to: '/', label: 'Dashboard', permission: null, end: true },
   { to: '/departments', label: 'Departments', permission: 'departments.read', end: false },
+  { to: '/users', label: 'Users', permission: 'users.read', end: false },
 ]
 
 export default function Layout() {

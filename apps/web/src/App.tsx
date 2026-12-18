@@ -3,6 +3,7 @@ import { useAuth } from './auth/AuthContext'
 import Layout from './components/Layout'
 import LoginPage from './pages/LoginPage'
 import DepartmentsPage from './pages/DepartmentsPage'
+import UsersPage from './pages/UsersPage'
 
 function Dashboard() {
   const { user } = useAuth()
@@ -29,6 +30,7 @@ export default function App() {
       <Route element={<RequireAuth />}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/departments" element={<DepartmentsPage />} />
+        <Route path="/users" element={<UsersPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
